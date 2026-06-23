@@ -1,0 +1,398 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: TCC
+meta:
+  id: wrk_123bf1a10e22465cb4fa4395aa04fbba
+  created: 1777851387345
+  modified: 1777851387345
+  description: ""
+collection:
+  - url: https://hapi.fhir.org/baseR4/Composition
+    name: POST Composition
+    meta:
+      id: req_d7098935f8a749ba8f52f567fc9cc69a
+      created: 1777851712266
+      modified: 1782186059743
+      isPrivate: false
+      description: ""
+      sortKey: -1777851712266
+    method: POST
+    body:
+      mimeType: application/json
+      text: >-
+        {
+          "resourceType": "Composition",
+          "meta": {
+            "profile": [
+              "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRRegistroImunobiologicoAdministradoCampanha-1.0"
+            ]
+          },
+          "status": "final",
+          "type": {
+            "coding": [
+              {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTipoDocumento",
+                "code": "RIA"
+              }
+            ]
+          },
+          "subject": {
+            "identifier": {
+              "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+              "value": "712176901347489"
+            }
+          },
+          "date": "2026-05-05T20:00:00-03:00",
+          "author": [
+            {
+              "identifier": {
+                "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BREstabelecimentoSaude-1.0",
+                "value": "1234567"
+              }
+            }
+          ],
+          "title": "Registro de Imunobiológico Administrado em Campanha",
+          "section": [
+            {
+              "entry": [
+                {
+                  "reference": "Immunization/132011518"
+                }
+              ]
+            }
+          ]
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+      - name: Accept
+        value: application/fhir+json
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://hapi.fhir.org/baseR4/Composition/132011705
+    name: GET Composition
+    meta:
+      id: req_18e1438ee1434180bc99fa966694ad97
+      created: 1777852027596
+      modified: 1782186062035
+      isPrivate: false
+      description: ""
+      sortKey: -1777852027596
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://hapi.fhir.org/baseR4/Immunization
+    name: POST Immunization
+    meta:
+      id: req_e541fe9bfd12416792b4fa334e4d6a74
+      created: 1777852470230
+      modified: 1778027273951
+      isPrivate: false
+      description: ""
+      sortKey: -1777852470230
+    method: POST
+    body:
+      mimeType: application/json
+      text: >-
+        {
+          "resourceType": "Immunization",
+          "status": "completed",
+          "extension": [{
+            "url": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRGrupoAtendimento",
+            "valueCodeableConcept": {
+              "coding": [{
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRGrupoAtendimento",
+                "code": "000907"
+              }]
+            }
+          }],
+          "vaccineCode": {
+            "coding": [{
+              "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRImunobiologico",
+              "code": "86"
+            }]
+          },
+          "occurrenceDateTime": "2021-05-20T20:04:28-03:00",
+          "lotNumber": "LOTE-XA-2345",
+          "performer": [{
+            "function": {
+              "coding": [{
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRCBO",
+                "code": "223505"
+              }]
+            }
+          }],
+          "protocolApplied": [{ "doseNumberString": "9" }]
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://hapi.fhir.org/baseR4/Immunization/132011518
+    name: GET Immunization
+    meta:
+      id: req_519a9e1f2a3848bf9254e2b67f25eab3
+      created: 1777852908135
+      modified: 1778027474876
+      isPrivate: false
+      description: ""
+      sortKey: -1777852908135
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://hapi.fhir.org/baseR4/Bundle
+    name: POST Bundle
+    meta:
+      id: req_a31af1f9217049c88c306005929fa533
+      created: 1777852989856
+      modified: 1778035448143
+      isPrivate: false
+      description: ""
+      sortKey: -1777852989856
+    method: POST
+    body:
+      mimeType: application/json
+      text: >-
+        {
+          "resourceType": "Bundle",
+          "type": "document",
+          "timestamp": "2026-05-05T20:00:00-03:00",
+          "identifier": {
+            "system": "http://www.saude.gov.br/fhir/r4/NamingSystem/BRRNDS-1234567",
+            "value": "ria-c-teste-001"
+          },
+          "entry": [
+            {
+              "fullUrl": "Composition/132011705",
+              "resource": {
+                "resourceType": "Composition",
+                "id": "132011705",
+                "meta": {
+                  "profile": [
+                    "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRRegistroImunobiologicoAdministradoCampanha-1.0"
+                  ]
+                },
+                "status": "final",
+                "type": {
+                  "coding": [
+                    {
+                      "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTipoDocumento",
+                      "code": "RIA"
+                    }
+                  ]
+                },
+                "subject": {
+                  "identifier": {
+                    "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+                    "value": "712176901347489"
+                  }
+                },
+                "date": "2026-05-05T20:00:00-03:00",
+                "author": [
+                  {
+                    "identifier": {
+                      "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BREstabelecimentoSaude-1.0",
+                      "value": "1234567"
+                    }
+                  }
+                ],
+                "title": "Registro de Imunobiológico Administrado em Campanha",
+                "section": [
+                  {
+                    "entry": [
+                      {
+                        "reference": "Immunization/132011518"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "fullUrl": "Immunization/132011518",
+              "resource": {
+                "resourceType": "Immunization",
+                "id": "132011518",
+                "status": "completed",
+                "vaccineCode": {
+                  "coding": [
+                    {
+                      "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRImunobiologico",
+                      "code": "86"
+                    }
+                  ]
+                },
+                "patient": {
+                  "identifier": {
+                    "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+                    "value": "712176901347489"
+                  }
+                },
+                "occurrenceDateTime": "2026-05-05T20:00:00-03:00"
+              }
+            }
+          ]
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://hapi.fhir.org/baseR4/Bundle/132011706
+    name: GET Bundle
+    meta:
+      id: req_baf33b56b90445c991d82a1a04161953
+      created: 1777853108553
+      modified: 1779323051149
+      isPrivate: false
+      description: ""
+      sortKey: -1777853108553
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://hapi.fhir.org/baseR4/Composition
+    name: POST Composition TESTE
+    meta:
+      id: req_2a6c64ebd312406cbd7a7b403cf7a560
+      created: 1782186018275
+      modified: 1782187041264
+      isPrivate: false
+      description: ""
+      sortKey: -1782186018275
+    method: POST
+    body:
+      mimeType: application/json
+      text: >-
+        {
+          "resourceType": "Composition",
+          "status": "final",
+          "title": "Registro de Imunobiológico Administrado em Campanha - Teste com campos não padronizados",
+          "date": "2026-05-05T20:00:00-03:00",
+          "subject": {
+            "identifier": {
+              "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BRIndividuo-1.0",
+              "value": "712176901347489"
+            }
+          },
+          "author": [
+            {
+              "identifier": {
+                "system": "http://www.saude.gov.br/fhir/r4/StructureDefinition/BREstabelecimentoSaude-1.0",
+                "value": "1234567"
+              }
+            }
+          ],
+          "type": {
+            "coding": [
+              {
+                "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRTipoDocumento",
+                "code": "RIA"
+              }
+            ]
+          },
+          "section": [
+            {
+              "entry": [
+                {
+                  "reference": "Immunization/132011518"
+                }
+              ]
+            }
+          ],
+          "cpfPacienteInformado": "712176901347489",
+          "codigoImunobiologicoInformado": "86",
+          "loteVacinaInformado": "LOTE-XA-2345",
+          "dataAplicacaoInformada": "2021-05-20T20:04:28-03:00",
+          "grupoAtendimentoInformado": "000907",
+          "profissionalCboInformado": "223505"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_5e11b351857b08e6a7c0be597a35141525918844
+    created: 1777851387350
+    modified: 1777851387350
+environments:
+  name: Base Environment
+  meta:
+    id: env_5e11b351857b08e6a7c0be597a35141525918844
+    created: 1777851387348
+    modified: 1777851662630
+    isPrivate: false
